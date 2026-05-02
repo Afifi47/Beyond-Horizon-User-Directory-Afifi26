@@ -77,6 +77,11 @@ function getSearchText(user) {
     .toLowerCase();
 }
 
+function getSecureWebsiteUrl(website) {
+  const cleanWebsite = String(website).trim().replace(/^https?:\/\//i, "");
+  return `https://${cleanWebsite}`;
+}
+
 function sortUsers(a, b) {
   const sortMap = {
     "name-asc": a.name.localeCompare(b.name),
@@ -165,7 +170,7 @@ function toggleFavorite(userId) {
 }
 
 function openProfile(user) {
-  const websiteUrl = user.website.startsWith("http") ? user.website : `https://${user.website}`;
+  const websiteUrl = getSecureWebsiteUrl(user.website);
 
   // The dialog is part of the HTML already; this only fills in the selected user.
   elements.dialogAvatar.textContent = getInitials(user.name);

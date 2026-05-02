@@ -42,6 +42,17 @@ For Vercel or Netlify:
 - Build command: leave empty
 - Publish/output directory: `.`
 
+## Security Notes
+
+- The API request uses HTTPS: `https://jsonplaceholder.typicode.com/users`.
+- User data is rendered with `textContent`, not raw HTML, to reduce XSS risk.
+- External profile links are opened with `noopener noreferrer`.
+- Vercel security headers are configured in `vercel.json`.
+- CSRF protection is not required here because the app has no login session and
+  no server-side state-changing requests.
+- SQL injection protection is not required here because the app has no database
+  or SQL queries.
+
 ## Notes
 
 The app has no framework dependency. I kept the code plain so the behaviour is
