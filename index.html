@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Beyond Horizon user directory">
+    <title>Beyond Horizon - User Directory</title>
+    <link rel="stylesheet" href="./src/styles.css">
+  </head>
+  <body>
+    <main class="page">
+      <header class="topbar">
+        <a class="brand" href="#directory" aria-label="Beyond Horizon user directory">
+          <span class="brand-mark">BH</span>
+          <span>Beyond Horizon</span>
+        </a>
+        <button class="theme-button" id="themeToggle" type="button">Dark mode</button>
+      </header>
+
+      <section class="intro" aria-labelledby="pageTitle">
+        <div>
+          <p class="eyebrow">User directory</p>
+          <h1 id="pageTitle">Find a contact quickly.</h1>
+          <p class="intro-copy">
+            A simple directory built from the JSONPlaceholder users API. Search,
+            filter by city, sort the list, and save useful profiles.
+          </p>
+        </div>
+
+        <dl class="summary" aria-label="Directory summary">
+          <div>
+            <dt>Users</dt>
+            <dd id="totalUsers">0</dd>
+          </div>
+          <div>
+            <dt>Cities</dt>
+            <dd id="cityCount">0</dd>
+          </div>
+          <div>
+            <dt>Saved</dt>
+            <dd id="savedCount">0</dd>
+          </div>
+        </dl>
+      </section>
+
+      <section class="directory" id="directory" aria-labelledby="directoryTitle">
+        <div class="section-title">
+          <h2 id="directoryTitle">Directory</h2>
+          <p id="resultCount" aria-live="polite">Loading users...</p>
+        </div>
+
+        <div class="controls" role="search">
+          <label class="field">
+            <span>Search</span>
+            <input id="searchInput" type="search" placeholder="Name, email, company..." autocomplete="off">
+          </label>
+
+          <label class="field">
+            <span>City</span>
+            <select id="cityFilter">
+              <option value="all">All cities</option>
+            </select>
+          </label>
+
+          <label class="field">
+            <span>Sort</span>
+            <select id="sortSelect">
+              <option value="name-asc">Name A-Z</option>
+              <option value="name-desc">Name Z-A</option>
+              <option value="city-asc">City A-Z</option>
+              <option value="company-asc">Company A-Z</option>
+            </select>
+          </label>
+
+          <button class="soft-button" id="favoritesOnly" type="button" aria-pressed="false">Saved only</button>
+          <button class="soft-button" id="resetButton" type="button">Reset</button>
+        </div>
+      </section>
+
+      <section class="cards-grid" id="userGrid" aria-label="Users"></section>
+
+      <section class="empty-state hidden" id="emptyState">
+        <h2>No users found</h2>
+        <p>Try a different search word or clear the filters.</p>
+      </section>
+    </main>
+
+    <dialog class="profile-dialog" id="profileDialog" aria-labelledby="dialogName">
+      <button class="dialog-close" id="dialogClose" type="button" aria-label="Close profile">Close</button>
+
+      <div class="profile-header">
+        <div class="avatar large-avatar" id="dialogAvatar" aria-hidden="true"></div>
+        <div>
+          <h2 id="dialogName"></h2>
+          <p id="dialogMeta"></p>
+        </div>
+      </div>
+
+      <dl class="profile-list">
+        <div><dt>Email</dt><dd id="dialogEmail"></dd></div>
+        <div><dt>Phone</dt><dd id="dialogPhone"></dd></div>
+        <div><dt>Website</dt><dd><a id="dialogWebsite" target="_blank" rel="noreferrer"></a></dd></div>
+        <div><dt>City</dt><dd id="dialogCity"></dd></div>
+        <div><dt>Address</dt><dd id="dialogAddress"></dd></div>
+        <div><dt>Company focus</dt><dd id="dialogCompanyFocus"></dd></div>
+      </dl>
+    </dialog>
+
+    <template id="userCardTemplate">
+      <article class="user-card">
+        <div class="card-head">
+          <div class="avatar" aria-hidden="true"></div>
+          <button class="favorite-button" type="button"></button>
+        </div>
+        <h3></h3>
+        <p class="username"></p>
+        <dl class="info-list">
+          <div><dt>Email</dt><dd class="email"></dd></div>
+          <div><dt>City</dt><dd class="city"></dd></div>
+          <div><dt>Company</dt><dd class="company"></dd></div>
+        </dl>
+        <button class="details-button" type="button">View profile</button>
+      </article>
+    </template>
+
+    <script src="./src/app.js" defer></script>
+  </body>
+</html>
